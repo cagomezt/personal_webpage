@@ -221,3 +221,6 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 /.idea/modules.xml
+
+# Scratch design previews (brainstorming)
+.superpowers/
