@@ -30,7 +30,7 @@ These apply to every task. Do not deviate without changing the spec first.
 - **Only LinkedIn and GitHub links.** `https://www.linkedin.com/in/cagomezt/` and `https://github.com/cagomezt`. Nothing else.
 - **No email address and no phone number may appear in this plan or in any commit message.**
 - **Every number must trace to the career repo.** Sources are `cv/Carlos_Gomez_Data_Engineer_CV_2026-12.md` and `kixeye/KIXEYE_ACHIEVEMENTS_XYZ.md`. The figures in use: 55% compute cut, 236.9 to 106.3 credits/day, 82.7 to 35.4 TB, about $84K/yr annualized run-rate, about $17K/yr realized idle-warehouse waste, about $33K/yr quantified unattributed spend, 31% of spend, 22,327 credits, 73M queries, $70K/year CGI, 4,138 tests, 177 test files, 224 Python modules, 570+ SQL queries and views, about 200 scheduled jobs, 37 Trivia Star jobs, 23.7x revenue overstatement, 171 currencies, 58% to 37% day error, 43% to 19.8% week error, 183-day test, 47 min to 2 min, 27 min to 16 s, 17 min to 19 s, 2.7 billion events, 602.9M rows, 35.0M players, 76 Tableau workbooks, 746 worksheets, 868 calculated fields, 17 of 18 warehouses, 3,193 dormant tables, 3.36 TB, 13 SQL-building helpers, 4 call sites, 889 view definitions, 31 jobs, 59 task cards, 6-phase pipeline, about 1,296 of 1,689 commits.
-- **Banned strings.** These must not appear in `src/`: `Airflow`, `dbt`, `377`, `$1M`, `$400K`, `to the cent`, `Closed a 31%`, `MongoDB`, `Redis`, `BigQuery`, `GitHub Actions`, `Kubernetes`, `Terraform`, `TypeScript` (as a personal skill), `C#`.
+- **Banned strings.** These must not appear in rendered content (`src/**/*.tsx`, `src/**/*.css`, `src/data/*.json`, `src/lib/*.ts`, `src/utils/*.ts`): `Airflow`, `dbt`, `377`, `$1M`, `$400K`, `to the cent`, `Closed a 31%`, `MongoDB`, `Redis`, `BigQuery`, `GitHub Actions`, `Kubernetes`, `Terraform`, `C#`. `TypeScript` is banned only as a personal skill claim, so it is checked in `src/data/` alone: the footer line "Built with React, TypeScript and Vite" is a stack statement, not a skill claim. Guard arrays inside `*.test.ts` are exempt, because a test has to be able to name what it forbids.
 - **One task, one commit.** Every task ends in exactly one commit. Commit messages are imperative and capitalized, matching the existing history, with no conventional-commit prefixes.
 - **Never push to `main`.** Commits are local. The user pushes manually.
 - **Deploy with `.\deploy.ps1` only at the very end**, after every task is done and verified.
@@ -3379,9 +3379,10 @@ Expected: all exit 0. `npm test` reports 4 test files passing: `src/lib/assets.t
 Run:
 ```bash
 grep -rniE "[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}|\([0-9]{3}\)[ .-]?[0-9]{3}[ .-]?[0-9]{4}" src/ public/ scripts/ docs/ && echo "LEAK FOUND" || echo "no contact information"
-grep -rnE "\bAirflow\b|\bdbt\b|\b377\b|\$1M|\$400K|to the cent|Closed a 31%" src/ && echo "BANNED STRING FOUND" || echo "no banned strings"
+grep -rnE "\bAirflow\b|\bdbt\b|\b377\b|\$1M|\$400K|to the cent|Closed a 31%|\bMongoDB\b|\bRedis\b|\bBigQuery\b|\bGitHub Actions\b|\bKubernetes\b|\bTerraform\b|C#" src/ --exclude="*.test.ts" && echo "BANNED STRING FOUND" || echo "no banned strings"
+grep -rniE "\btypescript\b" src/data/ && echo "TYPESCRIPT SKILL CLAIM FOUND" || echo "no personal TypeScript claim"
 ```
-Expected: `no contact information` and `no banned strings`. The second grep also covers `src/index.css` and the data files, not just the components.
+Expected: `no contact information`, `no banned strings` and `no personal TypeScript claim`. The second grep covers `src/index.css` and the data files, not just the components. `*.test.ts` is excluded from it because a guard array must name the string it forbids. `docs/` is excluded from the banned-string grep because this plan names every banned string; the first grep still covers `docs/`.
 
 - [ ] **Step 3: Check the built output**
 
