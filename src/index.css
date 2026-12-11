@@ -527,6 +527,8 @@ ul {
 
 .section-career {
   padding-top: 1rem;
+  /* The header is sticky, so an anchored section has to start below it. */
+  scroll-margin-top: 5rem;
 }
 
 .career-strip {

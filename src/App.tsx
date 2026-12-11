@@ -1,4 +1,5 @@
 import { BrowserRouter as Router, Navigate, Route, Routes } from 'react-router-dom'
+import HashScroll from './components/HashScroll'
 import SiteFooter from './components/SiteFooter'
 import SiteHeader from './components/SiteHeader'
 import ContactPage from './pages/ContactPage'
@@ -9,6 +10,7 @@ import ResumePage from './pages/ResumePage'
 function App() {
   return (
     <Router basename="/personal_webpage">
+      <HashScroll />
       <div className="app-shell">
         <SiteHeader />
         <main className="app-main">
