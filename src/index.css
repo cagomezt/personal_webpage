@@ -737,7 +737,15 @@ ul {
   padding: 0;
 }
 
+/* The card is a child of the grid item, so the item has to hand its stretched
+   height down, or the two cards that sit next to each other end up different
+   sizes and the row looks broken. */
+.theme-grid > li {
+  display: flex;
+}
+
 .theme-card {
+  flex: 1;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
