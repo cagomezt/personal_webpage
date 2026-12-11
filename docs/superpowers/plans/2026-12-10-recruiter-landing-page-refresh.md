@@ -10,6 +10,18 @@
 
 **Design spec:** `docs/superpowers/specs/2026-12-10-recruiter-landing-page-refresh-design.md`
 
+**Execution order.** The tasks are not all independent, and two of them are ordered by a hard
+dependency rather than by convenience. Run them in this order:
+
+```
+1 -> 2 -> 4 -> 7 -> 3 -> 5 -> 6 -> 8 -> 9 -> 10 -> 11 -> 12 -> 13 -> 14
+```
+
+Task 2 changes the shape of `src/data/cv.json`, which the legacy `src/App.tsx` and
+`src/utils/cvGenerator.ts` still read. Task 4 deletes the second and Task 7 replaces the first,
+so the typecheck is deliberately red for those two commits and green from Task 7 onwards. The
+remaining tasks are independent and can run in any order after Task 7.
+
 ## Global Constraints
 
 These apply to every task. Do not deviate without changing the spec first.
@@ -448,12 +460,22 @@ Replace `src/data/cv.json` with:
 - [ ] **Step 4: Run the test to verify it passes**
 
 Run: `npm test`
-Expected: PASS, eight tests in `src/data/cv.test.ts`.
+Expected: PASS, nine tests in `src/data/cv.test.ts` (plus the one from Task 1).
 
 - [ ] **Step 5: Lint and typecheck**
 
-Run: `npm run lint` then `npx tsc -b --force`
-Expected: both exit 0.
+Run: `npm run lint`
+Expected: exit 0.
+
+Run: `npx tsc -b --force`
+Expected at this commit: **exit 1 with 16 errors, all of them in `src/App.tsx` (9) and `src/utils/cvGenerator.ts` (7)**, the two legacy files that still read the previous JSON shape. Task 4 deletes `src/utils/cvGenerator.ts` and Task 7 replaces `src/App.tsx`; between them they restore the typecheck to green. This is a known, deliberate intermediate state.
+
+Do not edit `src/App.tsx` or `src/utils/cvGenerator.ts` in this task. They are replaced in Tasks 4 and 7. If you want to confirm your own two files are clean, typecheck them in isolation rather than changing the legacy files:
+
+```bash
+npx tsc --noEmit --strict --target es2022 --module esnext --moduleResolution bundler --skipLibCheck --resolveJsonModule src/data/cv.json src/data/cv.test.ts
+```
+Expected: exit 0.
 
 - [ ] **Step 6: Commit**
 
@@ -1272,10 +1294,12 @@ git commit -m "Publish a sanitized DOCX and PDF CV"
 - Create: `src/components/SiteFooter.tsx`
 - Modify: `src/App.tsx`
 - Modify: `src/index.css`
+- Delete: `src/data/achievements.json`
 
 **Interfaces:**
 - Consumes: `src/lib/assets.ts` (Task 1), `src/data/cv.json` (Task 2)
 - Produces: `<SiteHeader />` and `<SiteFooter />` default exports. `src/App.tsx` renders them around the routes. Later tasks render `<SiteHeader />` and `<SiteFooter />` through `App.tsx`, not from the pages.
+- `src/data/achievements.json` is deleted here because this task removes its only consumer, `src/App.tsx`. Its content is superseded by `src/data/impact.json` (Task 3). The new site must never carry both.
 
 - [ ] **Step 1: Write the header**
 
@@ -1830,15 +1854,23 @@ export default function ContactPage() {
 }
 ```
 
-- [ ] **Step 6: Build, lint and test**
+- [ ] **Step 6: Delete the superseded achievements data**
+
+`src/data/achievements.json` was consumed only by the old `src/App.tsx`. This task removes that consumer, and Task 3's `src/data/impact.json` supersedes its content.
+
+Run: `git rm src/data/achievements.json`
+Expected: the file is removed. Confirm no references remain: `grep -rn "achievements.json" src/` returns nothing.
+
+- [ ] **Step 7: Build, lint and test**
 
 Run: `npm run build` then `npm run lint` then `npm test`
-Expected: all exit 0.
+Expected: all exit 0. The typecheck is green again here, because Task 4 removed `src/utils/cvGenerator.ts` and this task replaced `src/App.tsx`.
 
-- [ ] **Step 7: Commit**
+- [ ] **Step 8: Commit**
 
 ```bash
 git add src/App.tsx src/index.css src/components/SiteHeader.tsx src/components/SiteFooter.tsx src/pages
+git add -u src/data/achievements.json
 git commit -m "Build the site shell with a top navigation"
 ```
 
