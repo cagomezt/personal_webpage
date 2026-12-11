@@ -3458,9 +3458,9 @@ Run:
 ```bash
 grep -rniE "[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}|\([0-9]{3}\)[ .-]?[0-9]{3}[ .-]?[0-9]{4}" src/ public/ scripts/ docs/ && echo "LEAK FOUND" || echo "no contact information"
 grep -rnE "\bAirflow\b|\bdbt\b|\b377\b|\$1M|\$400K|to the cent|Closed a 31%|\bMongoDB\b|\bRedis\b|\bBigQuery\b|\bGitHub Actions\b|\bKubernetes\b|\bTerraform\b|C#" src/ --exclude="*.test.ts" && echo "BANNED STRING FOUND" || echo "no banned strings"
-grep -rniE "\btypescript\b" src/data/ && echo "TYPESCRIPT SKILL CLAIM FOUND" || echo "no personal TypeScript claim"
+grep -rniE "\btypescript\b" src/data/*.json && echo "TYPESCRIPT SKILL CLAIM FOUND" || echo "no personal TypeScript claim"
 ```
-Expected: `no contact information`, `no banned strings` and `no personal TypeScript claim`. The second grep covers `src/index.css` and the data files, not just the components. `*.test.ts` is excluded from it because a guard array must name the string it forbids. `docs/` is excluded from the banned-string grep because this plan names every banned string; the first grep still covers `docs/`.
+Expected: `no contact information`, `no banned strings` and `no personal TypeScript claim`. The second grep covers `src/index.css` and the data files, not just the components. `*.test.ts` is excluded from it because a guard array must name the string it forbids. The third grep reads the two data files only, for the same reason. `docs/` is excluded from the banned-string grep because this plan names every banned string; the first grep still covers `docs/`.
 
 - [ ] **Step 3: Check the built output**
 
