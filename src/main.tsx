@@ -8,10 +8,15 @@ const base = import.meta.env.BASE_URL
 
 // A deep link that GitHub Pages could not serve lands on 404.html first, which
 // stores the requested path here. Put it back before the router reads it.
-const stored = sessionStorage.getItem('spa-path')
-if (stored && stored.startsWith(base)) {
-  sessionStorage.removeItem('spa-path')
-  window.history.replaceState(null, '', stored)
+try {
+  const stored = sessionStorage.getItem('spa-path')
+  if (stored && stored.startsWith(base)) {
+    sessionStorage.removeItem('spa-path')
+    window.history.replaceState(null, '', stored)
+  }
+} catch {
+  // Storage can be blocked by private mode or an enterprise policy. The app
+  // still loads, it just opens at the root instead of the requested path.
 }
 
 createRoot(document.getElementById('root')!).render(
