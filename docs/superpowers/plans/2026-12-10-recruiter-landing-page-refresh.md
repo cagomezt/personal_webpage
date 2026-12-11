@@ -1908,7 +1908,7 @@ export default function Hero() {
           <a className="button button-primary" href={cvPdfUrl}>
             Download CV
           </a>
-          <a className="button button-ghost" href="#career">
+          <a className="button button-secondary" href="#career">
             See the career
           </a>
           <a
@@ -2131,12 +2131,13 @@ Append to `src/index.css`:
   background: #5ad6ff;
 }
 
-.button-ghost {
-  border-color: rgba(255, 255, 255, 0.35);
-  color: #ffffff;
+.button-secondary {
+  background: transparent;
+  border-color: currentColor;
+  color: inherit;
 }
 
-.button-ghost:hover {
+.button-secondary:hover {
   border-color: var(--accent);
   color: var(--accent);
 }
@@ -2361,10 +2362,10 @@ export default function ResumePage() {
           </p>
         </div>
         <div className="resume-downloads">
-          <a className="button button-solid" href={cvPdfUrl}>
+          <a className="button button-primary" href={cvPdfUrl}>
             PDF
           </a>
-          <a className="button button-outline" href={cvDocxUrl}>
+          <a className="button button-secondary" href={cvDocxUrl}>
             Word
           </a>
         </div>
@@ -2458,27 +2459,6 @@ Append to `src/index.css`:
 .resume-downloads {
   display: flex;
   gap: 0.6rem;
-}
-
-.button-solid {
-  background: var(--accent);
-  color: #06263a;
-}
-
-.button-solid:hover {
-  background: #5ad6ff;
-  text-decoration: none;
-}
-
-.button-outline {
-  border-color: var(--line);
-  color: var(--ink);
-  background: var(--surface);
-}
-
-.button-outline:hover {
-  border-color: var(--accent);
-  text-decoration: none;
 }
 
 .resume-block {
@@ -2803,13 +2783,13 @@ import { downloadMarkdown } from '../utils/cvMarkdown'
 export default function DownloadButtons() {
   return (
     <div className="download-buttons">
-      <a className="button button-solid" href={cvPdfUrl}>
+      <a className="button button-primary" href={cvPdfUrl}>
         <i className="fa-solid fa-file-pdf" aria-hidden="true" /> PDF
       </a>
-      <a className="button button-outline" href={cvDocxUrl}>
+      <a className="button button-secondary" href={cvDocxUrl}>
         <i className="fa-solid fa-file-word" aria-hidden="true" /> Word
       </a>
-      <button type="button" className="button button-outline" onClick={downloadMarkdown}>
+      <button type="button" className="button button-secondary" onClick={downloadMarkdown}>
         <i className="fa-solid fa-file-lines" aria-hidden="true" /> Plain text
       </button>
     </div>
@@ -2838,7 +2818,7 @@ export default function ContactPage() {
           <h2>Professional platforms</h2>
           <div className="contact-actions">
             <a
-              className="button button-solid"
+              className="button button-primary"
               href={cv.personalInfo.contact.linkedin}
               target="_blank"
               rel="noopener noreferrer"
@@ -2846,7 +2826,7 @@ export default function ContactPage() {
               <i className="fa-brands fa-square-linkedin" aria-hidden="true" /> LinkedIn
             </a>
             <a
-              className="button button-outline"
+              className="button button-secondary"
               href={cv.personalInfo.contact.github}
               target="_blank"
               rel="noopener noreferrer"
