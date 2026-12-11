@@ -24,6 +24,11 @@ git reset --hard
 # Copy built files
 Copy-Item -Path "$RepoDir\dist\*" -Destination $RepoDir -Recurse -Force
 
+# The orphan branch starts with an empty tree, so the Pages marker is gone from
+# the working tree. Recreate it before staging, otherwise `git add` fails and the
+# published branch loses the file that tells Pages to serve the build as it is.
+New-Item -ItemType File -Path (Join-Path $RepoDir ".nojekyll") -Force | Out-Null
+
 # Stage exactly what the build produced, whatever that is. Adding the
 # directories by name keeps node_modules and the sources out of the branch.
 $Artifacts = Get-ChildItem -Path "$RepoDir\dist" | Select-Object -ExpandProperty Name
