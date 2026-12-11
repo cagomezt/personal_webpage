@@ -1,91 +1,86 @@
 # Carlos Gomez - Personal Webpage
 
-A professional CV and achievements portfolio built with React, TypeScript, and Vite.
+A recruiter landing page and CV for Carlos Gomez: React, TypeScript and Vite, deployed to GitHub
+Pages.
 
-## 🚀 Features
+## Live site
 
-- **Responsive Design**: Works seamlessly on desktop, tablet, and mobile devices
-- **Single Page Application**: Fast navigation between Home, CV, Achievements, and Contact pages
-- **Consolidated Content**: Merged duplicate CV versions and achievement files into a clean, unified presentation
-- **Modern Tech Stack**: React 18, TypeScript, Vite, React Router
+<https://cagomezt.github.io/personal_webpage/>
 
-## 🛠️ Tech Stack
+## Stack
 
-- **Frontend**: React 18 with TypeScript
-- **Build Tool**: Vite
-- **Routing**: React Router DOM
-- **Styling**: CSS3 with modern features (Grid, Flexbox, Variables)
+- React 19, TypeScript, Vite 8
+- React Router 7
+- Bootstrap 5 for the CSS base only; the components are plain markup and CSS
+- Vitest for the data and content tests
 
-## 📁 Project Structure
+## Project structure
 
 ```
 personal_webpage/
+├── public/
+│   ├── 404.html                     SPA fallback for deep links on GitHub Pages
+│   ├── favicon.svg
+│   ├── profile.jpg
+│   ├── Carlos_Gomez_Data_Engineer_CV.pdf    generated, committed
+│   └── Carlos_Gomez_Data_Engineer_CV.docx   generated, committed
+├── scripts/
+│   └── build-cv-artifacts.py        regenerate the two CV files above
 ├── src/
-│   ├── components/     # Reusable React components
-│   ├── data/          # Consolidated CV and achievements data (JSON)
-│   ├── pages/         # Page components (Home, CV, Achievements, Contact)
-│   ├── App.tsx        # Main application component
-│   ├── main.tsx       # Entry point
-│   └── index.css      # Global styles
-├── public/            # Static assets
-└── dist/              # Production build (generated)
+│   ├── components/                  SiteHeader, SiteFooter, Hero, ProofStat, PillarGrid,
+│   │                                CareerStrip, ThemeCard, DownloadButtons
+│   ├── data/                        cv.json, impact.json
+│   ├── lib/                         assets.ts
+│   ├── pages/                       HomePage, ResumePage, ImpactPage, ContactPage
+│   ├── utils/                       cvMarkdown.ts
+│   ├── App.tsx
+│   ├── main.tsx
+│   └── index.css
+├── docs/superpowers/                design spec and implementation plan
+├── deploy.ps1
+└── index.html
 ```
 
-## 🚀 Getting Started
-
-### Install Dependencies
+## Commands
 
 ```bash
-npm install
+npm install         # install dependencies
+npm run dev         # development server
+npm run build       # type check and production build to dist/
+npm test            # run the test suite
+npm run lint        # run ESLint
 ```
 
-### Run Development Server
+## Content
+
+All content lives in two JSON files:
+
+- `src/data/cv.json`: personal info, skills, six roles, education, languages
+- `src/data/impact.json`: six impact themes and the AI-assisted engineering band
+
+Every number is copied by hand from a private career repository, never fetched at build time. The
+numbers are verified against the source that produced them.
+
+## Updating the CV
+
+The downloadable PDF and Word files are generated from the canonical CV in the private career
+repository and committed here. Regenerate them after the canonical CV changes:
 
 ```bash
-npm run dev
+python scripts/build-cv-artifacts.py --repo <path-to-career-repo>
 ```
 
-Open [http://localhost:5173](http://localhost:5173) to view it in your browser.
+The script sanitizes the contact line, exports a DOCX, converts it to a PDF with LibreOffice,
+verifies that the PDF text matches the source, and refuses to publish a file that still contains
+contact information.
 
-### Build for Production
+## Deployment
 
-```bash
-npm run build
+`deploy.ps1` builds the site and force-pushes the build output to the `gh-pages` branch, which is
+what GitHub Pages serves. Run it from Windows:
+
+```powershell
+.\deploy.ps1
 ```
 
-The built files will be in the `dist` directory, ready for deployment to GitHub Pages or any static hosting service.
-
-## 📝 Content Updates
-
-The website content is stored in JSON files for easy editing:
-
-- **CV Data**: `src/data/cv.json` - Personal info, experience, education, skills
-- **Achievements**: `src/data/achievements.json` - Yearly accomplishments and impact
-
-To update your CV or add new achievements, simply edit these JSON files and rebuild.
-
-## 🌐 Deployment
-
-This project uses **GitHub Actions** to automatically build and deploy to GitHub Pages.
-
-### Automatic Deployment
-
-1.  Simply push your changes to the `main` branch:
-    ```bash
-    git add .
-    git commit -m "Update content"
-    git push
-    ```
-
-2.  The GitHub Action workflow (`.github/workflows/deploy.yml`) will automatically:
-    -   Install dependencies
-    -   Build the project
-    -   Deploy to GitHub Pages
-
-3.  **Initial Setup Required:**
-    -   Go to Repository Settings → Pages
-    -   Under "Build and deployment", set **Source** to **GitHub Actions**
-    -   (The workflow handles the rest)
-
-Your site will be live at: `https://cagomezt.github.io/personal_webpage/`
-
+`main` is never pushed by the build script; commit locally and push manually.

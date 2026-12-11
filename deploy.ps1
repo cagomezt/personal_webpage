@@ -24,9 +24,13 @@ git reset --hard
 # Copy built files
 Copy-Item -Path "$RepoDir\dist\*" -Destination $RepoDir -Recurse -Force
 
-# Stage only deployment files
-git add index.html assets profile.jpg -ErrorAction SilentlyContinue
-git add .nojekyll -ErrorAction SilentlyContinue
+# Stage exactly what the build produced, whatever that is. Adding the
+# directories by name keeps node_modules and the sources out of the branch.
+$Artifacts = Get-ChildItem -Path "$RepoDir\dist" | Select-Object -ExpandProperty Name
+foreach ($Artifact in $Artifacts) {
+    git add -- $Artifact
+}
+git add -- .nojekyll
 
 git commit -m "Deploy to GitHub Pages $(Get-Date -Format 'yyyy-MM-dd HH:mm')"
 
@@ -36,6 +40,10 @@ git push origin gh-pages-deploy:gh-pages --force
 Write-Host "Cleaning up..." -ForegroundColor Cyan
 git checkout $CurrentBranch
 git branch -D gh-pages-deploy
-git clean -fd assets profile.jpg -ErrorAction SilentlyContinue
+
+# Remove the copied build output from the working tree
+foreach ($Artifact in $Artifacts) {
+    git clean -fd -- $Artifact
+}
 
 Write-Host "Deploy complete! Site: https://cagomezt.github.io/personal_webpage/" -ForegroundColor Green
