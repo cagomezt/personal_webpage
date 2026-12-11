@@ -3497,7 +3497,7 @@ curl -s -o /dev/null -w "%{http_code}" https://cagomezt.github.io/personal_webpa
 curl -s -o /dev/null -w "%{http_code}" https://cagomezt.github.io/personal_webpage/Carlos_Gomez_Data_Engineer_CV.pdf
 curl -s -o /dev/null -w "%{http_code}" https://cagomezt.github.io/personal_webpage/404.html
 ```
-Expected: `200`, `200`, `200`, `200`. A `404` on the second call means the SPA fallback did not reach the branch: check that `dist/404.html` was staged and that `deploy.ps1` copies it.
+Expected: `200`, `404`, `200`, `200`. The root, the PDF and 404.html are real files on the branch, so they answer 200. The client-side route answers **404 with the branch's own 404.html as the body**: GitHub Pages serves that file for every path it cannot resolve, and it always uses a 404 status. The body is the SPA fallback, so the browser lands on the app and the path is restored. A 404 whose body is GitHub's default page means the fallback did not reach the branch: check that `dist/404.html` was staged and that `deploy.ps1` copies it. Step 7 is the real test.
 
 - [ ] **Step 7: Verify the deep link in a browser**
 
