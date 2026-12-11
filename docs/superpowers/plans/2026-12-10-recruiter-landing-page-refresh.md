@@ -239,12 +239,38 @@ import cv from './cv.json'
 
 const EMAIL = /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i
 const PHONE = /\(?\d{3}\)?[ .-]?\d{3}[ .-]?\d{4}/
-const FORBIDDEN = [/\bAirflow\b/i, /\bdbt\b/i, /\b377\b/, /\$1M/, /\$400K/, /to the cent/i, /Closed a 31%/i]
+
+// A guard array is exempt from the banned-string rule: a test has to be able
+// to name what it forbids. Every pattern below must not match cv.json.
+// "C#" is matched literally so it cannot hit the legitimate "C / C++" skill.
+// "TypeScript" is banned only as a personal skill claim; cv.json lives in
+// src/data/, so the whole document is checked here, while the footer's stack
+// statement ("Built with React, TypeScript and Vite") lives in a component.
+const FORBIDDEN = [
+  /\bAirflow\b/i,
+  /\bdbt\b/i,
+  /\b377\b/,
+  /\$1M/,
+  /\$400K/,
+  /to the cent/i,
+  /Closed a 31%/i,
+  /\bMongoDB\b/i,
+  /\bRedis\b/i,
+  /\bBigQuery\b/i,
+  /\bGitHub Actions\b/i,
+  /\bKubernetes\b/i,
+  /\bTerraform\b/i,
+  /C#/,
+  /typescript/i,
+]
+
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec']
+const LINKEDIN = 'https://www.linkedin.com/in/cagomezt/'
+const GITHUB = 'https://github.com/cagomezt'
 
 function monthIndex(label: string): number {
   const [name, year] = label.trim().split(/\s+/)
-  return MONTHS.indexOf(name.slice(0, 3).toLowerCase()) * 12 + Number(year)
+  return Number(year) * 12 + MONTHS.indexOf(name.slice(0, 3).toLowerCase())
 }
 
 function parsePeriod(period: string) {
@@ -271,10 +297,17 @@ describe('cv.json', () => {
   })
 
   it('links only to LinkedIn and GitHub', () => {
-    const urls = JSON.stringify(cv.personalInfo.contact).match(/https?:\/\/[^"\\]+/g) ?? []
+    const urls = allText().match(/https?:\/\/[^"\\]+/g) ?? []
     expect(urls).toHaveLength(2)
-    expect(urls.some((u) => u.includes('linkedin.com/in/cagomezt'))).toBe(true)
-    expect(urls.some((u) => u.includes('github.com/cagomezt'))).toBe(true)
+    expect(urls).toContain(LINKEDIN)
+    expect(urls).toContain(GITHUB)
+  })
+
+  it('states the location and the work authorization', () => {
+    expect(cv.personalInfo).toHaveProperty('location')
+    expect(cv.personalInfo).toHaveProperty('workAuthorization')
+    expect(cv.personalInfo.location).toBe('Victoria, BC, Canada')
+    expect(cv.personalInfo.workAuthorization).toBe('Authorized to work in Canada')
   })
 
   it('lists six roles', () => {
@@ -291,6 +324,13 @@ describe('cv.json', () => {
 
   it('gives every role a period, a location, a summary, achievements and tech', () => {
     for (const role of cv.experience) {
+      expect(role).toHaveProperty('title')
+      expect(role).toHaveProperty('company')
+      expect(role).toHaveProperty('period')
+      expect(role).toHaveProperty('location')
+      expect(role).toHaveProperty('summary')
+      expect(role).toHaveProperty('achievements')
+      expect(role).toHaveProperty('tech')
       expect(role.title.length).toBeGreaterThan(0)
       expect(role.company.length).toBeGreaterThan(0)
       expect(role.period.length).toBeGreaterThan(0)
@@ -304,8 +344,8 @@ describe('cv.json', () => {
   it('keeps the 2023 to 2025 Kixeye role that closes the timeline', () => {
     const dataEngineer = cv.experience.find((role) => role.title === 'Data Engineer')
     expect(dataEngineer).toBeDefined()
-    expect(dataEngineer?.company).toBe('Kixeye')
-    expect(dataEngineer?.period).toBe('Aug 2023 – Aug 2025')
+    expect(dataEngineer).toHaveProperty('company', 'Kixeye')
+    expect(dataEngineer).toHaveProperty('period', 'Aug 2023 – Aug 2025')
   })
 
   it('states the verified headline numbers', () => {
@@ -321,7 +361,22 @@ describe('cv.json', () => {
   })
 
   it('keeps the orchestration claim about the custom scheduler only', () => {
+    expect(cv.skills).toHaveProperty('orchestration')
     expect(cv.skills.orchestration.join(' ')).toMatch(/custom DAG job engine/i)
+  })
+
+  it('carries the education entries and the languages', () => {
+    expect(cv.education).toHaveLength(3)
+    expect(cv.education[0]).toHaveProperty('degree', 'Master of Computer Science')
+    expect(cv.education[0]).toHaveProperty('institution', 'University of Victoria')
+    expect(cv.education[0]).toHaveProperty('year', '2015')
+    expect(cv.education[1]).toHaveProperty('degree', 'Master of Computer Systems Engineering')
+    expect(cv.education[1]).toHaveProperty('institution', 'Universidad del Valle del Cauca')
+    expect(cv.education[1]).toHaveProperty('year', '2013')
+    expect(cv.education[2]).toHaveProperty('degree', "Bachelor's in Computer Systems Engineering")
+    expect(cv.education[2]).toHaveProperty('institution', 'Universidad Icesi')
+    expect(cv.education[2]).toHaveProperty('year', '2005')
+    expect(cv.languages).toEqual(['Spanish (Native)', 'English (Fluent)'])
   })
 })
 ```
@@ -369,7 +424,7 @@ Replace `src/data/cv.json` with:
         "Cut time-to-detect for pipeline failures from days to minutes across about 200 scheduled jobs, by routing every failure (job, reason, error line) to Slack through a single reporting point in the orchestrator.",
         "Built an automated test suite from none to 4,138 tests across 177 files, all external services mocked, enabling safe refactors of a 224-module ETL framework, and set the test-first bug-fix rule.",
         "Removed all hardcoded credentials and closed SQL-injection paths (13 SQL-building helpers and 4 call sites hardened), with a regression test that fails the build if a secret is reintroduced.",
-        "Migrated War Commander to a bronze/silver/gold medallion and cut its slowest nightly jobs from 47 min, 27 min and 17 min to 2 min, 16 s and 19 s with identical output, about 15 minutes a night saved.",
+        "Migrated War Commander to a bronze/silver/gold medallion and cut its slowest nightly jobs from 47 min, 27 min and 17 min to 2 min, 16 s and 19 s with identical output, and retired a duplicate session-platform game-health copy, saving about 15 minutes a night.",
         "Delivered the full analytics pipeline for a new game, Trivia Star (37 jobs across bronze, silver and gold), and corrected a 23.7x revenue overstatement by adding daily currency conversion for 171 currencies with the original amount kept alongside.",
         "Built a daily revenue forecast that lowered day-level error from 58% to 37% and week-level error from 43% to 19.8% on an untouched 183-day test, and monitored it in production.",
         "Built a data-quality gate (closed-day fingerprints, zero-copy clone comparison, schema and parity checks) so a regression fails the day it is introduced.",
@@ -468,7 +523,7 @@ Run: `npm run lint`
 Expected: exit 0.
 
 Run: `npx tsc -b --force`
-Expected at this commit: **exit 1 with 16 errors, all of them in `src/App.tsx` (9) and `src/utils/cvGenerator.ts` (7)**, the two legacy files that still read the previous JSON shape. Task 4 deletes `src/utils/cvGenerator.ts` and Task 7 replaces `src/App.tsx`; between them they restore the typecheck to green. This is a known, deliberate intermediate state.
+Expected at this commit: **exit 1, with every error in `src/App.tsx` or `src/utils/cvGenerator.ts`**, the two legacy files that still read the previous JSON shape. Task 4 deletes `src/utils/cvGenerator.ts` and Task 7 replaces `src/App.tsx`; between them they restore the typecheck to green. This is a known, deliberate intermediate state.
 
 Do not edit `src/App.tsx` or `src/utils/cvGenerator.ts` in this task. They are replaced in Tasks 4 and 7. If you want to confirm your own two files are clean, typecheck them in isolation rather than changing the legacy files:
 
@@ -952,7 +1007,7 @@ Expected: the file is removed. Nothing imports it: `grep -rn "cvGenerator" src/`
 - [ ] **Step 6: Lint and typecheck**
 
 Run: `npm run lint` then `npx tsc -b --force`
-Expected: the lint exits 0. The typecheck exits 1 with **9 errors, all of them in the legacy `src/App.tsx`**, which still reads the previous JSON shape; this task removed the 7 errors that lived in the deleted `src/utils/cvGenerator.ts`. Task 7 replaces `src/App.tsx` and restores the typecheck to green. This is a known, deliberate intermediate state.
+Expected: the lint exits 0. The typecheck exits 1 with **10 errors, all of them in the legacy `src/App.tsx`**, which still reads the previous JSON shape; this task removed the errors that lived in the deleted `src/utils/cvGenerator.ts`. Task 7 replaces `src/App.tsx` and restores the typecheck to green. This is a known, deliberate intermediate state.
 
 - [ ] **Step 7: Commit**
 
