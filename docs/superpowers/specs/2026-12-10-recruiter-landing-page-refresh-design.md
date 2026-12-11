@@ -104,6 +104,8 @@ src/
   data/
     cv.json                    canonical CV, six roles
     impact.json                impact content by theme
+  lib/
+    assets.ts                  base-aware URLs for the photo, the PDF and the DOCX
   utils/
     cvMarkdown.ts              plain-text CV for ATS copy-paste, no library
 public/
@@ -140,20 +142,25 @@ scripts/
   "experience": [
     { "title", "company", "period", "location", "summary", "achievements": [], "tech": [] }
   ],
-  "education": [ { "degree", "institution", "year" } ]
+  "education": [ { "degree", "institution", "year" } ],
+  "languages": [ "Spanish (Native)", "English (Fluent)" ]
 }
 ```
 
 ### `src/data/impact.json`
 
 ```jsonc
-[
-  { "theme": "Cost & FinOps", "summary": "...",
-    "items": [ { "claim": "...", "measure": "...", "method": "...", "source": "KIXEYE_ACHIEVEMENTS_XYZ.md D1" } ] }
-]
+{
+  "themes": [
+    { "id": "cost", "theme": "Cost & FinOps", "summary": "...",
+      "items": [ { "headline": "...", "detail": "...", "source": "KIXEYE_ACHIEVEMENTS_XYZ.md D1" } ] }
+  ],
+  "band": { "title": "...", "summary": "...", "items": [ { "headline": "...", "detail": "...", "source": "..." } ] }
+}
 ```
 
-Each item keeps `source` so any number can be traced back without re-reading the career repo.
+Each item keeps `source` so any number can be traced back without re-reading the career repo. Each
+theme keeps an `id`, which becomes the anchor the home page pillars link to.
 
 ## 7. Content specification
 
