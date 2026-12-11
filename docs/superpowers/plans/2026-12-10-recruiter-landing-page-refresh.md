@@ -1376,7 +1376,7 @@ git commit -m "Publish a sanitized DOCX and PDF CV"
 
 Create `src/components/SiteHeader.tsx`:
 ```tsx
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { cvPdfUrl, profilePhoto } from '../lib/assets'
 
@@ -1386,13 +1386,42 @@ const links = [
   { to: '/contact', label: 'Contact' },
 ]
 
-export default function SiteHeader() {
+function HeaderControls() {
   const [open, setOpen] = useState(false)
-  const location = useLocation()
 
-  useEffect(() => {
-    setOpen(false)
-  }, [location.pathname])
+  return (
+    <>
+      <button
+        type="button"
+        className="site-nav-toggle"
+        aria-expanded={open}
+        aria-controls="site-nav"
+        onClick={() => setOpen(!open)}
+      >
+        <i className="fa-solid fa-bars" aria-hidden="true" />
+        <span className="visually-hidden">Menu</span>
+      </button>
+
+      <nav id="site-nav" className={`site-nav${open ? ' is-open' : ''}`} aria-label="Main">
+        {links.map((link) => (
+          <NavLink
+            key={link.to}
+            to={link.to}
+            className={({ isActive }) => `site-nav-link${isActive ? ' is-active' : ''}`}
+          >
+            {link.label}
+          </NavLink>
+        ))}
+        <a className="site-nav-cta" href={cvPdfUrl}>
+          Download CV
+        </a>
+      </nav>
+    </>
+  )
+}
+
+export default function SiteHeader() {
+  const location = useLocation()
 
   return (
     <header className="site-header">
@@ -1402,36 +1431,14 @@ export default function SiteHeader() {
           <span className="site-brand-name">Carlos Gomez, MSc</span>
         </Link>
 
-        <button
-          type="button"
-          className="site-nav-toggle"
-          aria-expanded={open}
-          aria-controls="site-nav"
-          onClick={() => setOpen(!open)}
-        >
-          <i className="fa-solid fa-bars" aria-hidden="true" />
-          <span className="visually-hidden">Menu</span>
-        </button>
-
-        <nav id="site-nav" className={`site-nav${open ? ' is-open' : ''}`} aria-label="Main">
-          {links.map((link) => (
-            <NavLink
-              key={link.to}
-              to={link.to}
-              className={({ isActive }) => `site-nav-link${isActive ? ' is-active' : ''}`}
-            >
-              {link.label}
-            </NavLink>
-          ))}
-          <a className="site-nav-cta" href={cvPdfUrl}>
-            Download CV
-          </a>
-        </nav>
+        <HeaderControls key={location.pathname} />
       </div>
     </header>
   )
 }
 ```
+
+> The header closes the mobile menu on navigation with React's keyed-child reset (`<HeaderControls key={location.pathname} />`) instead of `setOpen(false)` inside an effect. This repo enables eslint-plugin-react-hooks v7, where `react-hooks/set-state-in-effect` and `react-hooks/set-state-in-render` are both errors, so the plan's first draft failed `npm run lint`. Same DOM output, same close-on-navigation behaviour, no lint suppression.
 
 - [ ] **Step 2: Write the footer**
 
