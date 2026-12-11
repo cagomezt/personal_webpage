@@ -102,7 +102,6 @@ ul {
 
 .section-lead {
   color: var(--muted);
-  max-width: 46rem;
   margin-bottom: 2.5rem;
 }
 
@@ -645,7 +644,8 @@ ul {
 }
 
 .resume-summary {
-  max-width: 50rem;
+  /* The paragraph fills the column, like the skills grid and the role cards
+     below it, so the page does not read as two different page widths. */
 }
 
 .skill-groups {
@@ -696,12 +696,10 @@ ul {
 
 .role-summary {
   color: var(--muted);
-  max-width: 50rem;
 }
 
 .role-achievements li {
   margin-bottom: 0.55rem;
-  max-width: 50rem;
 }
 
 .role-tech {
@@ -812,7 +810,6 @@ ul {
 
 .band-summary {
   color: rgba(255, 255, 255, 0.75);
-  max-width: 46rem;
   margin-bottom: 1.5rem;
 }
 
@@ -899,7 +896,6 @@ ul {
   border-top: 1px solid var(--line);
   padding-top: 2rem;
   color: var(--muted);
-  max-width: 50rem;
 }
 
 @media (max-width: 900px) {
