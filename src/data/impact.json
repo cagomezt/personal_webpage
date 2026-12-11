@@ -1,0 +1,212 @@
+{
+  "themes": [
+    {
+      "id": "cost",
+      "theme": "Cost and FinOps",
+      "summary": "What a data platform costs, measured down to the warehouse and the invoice.",
+      "items": [
+        {
+          "headline": "Snowflake compute run-rate cut by 55%",
+          "detail": "Cut compute run-rate by 55% (236.9 to 106.3 credits/day) and active storage by 57% (82.7 to 35.4 TB) in 12 months, about $84K/yr annualized run-rate, by retiring three games with a reversible logged process, cleaning storage in four waves and tuning auto-suspend on 17 of 18 warehouses.",
+          "source": "KIXEYE_ACHIEVEMENTS_XYZ.md D1"
+        },
+        {
+          "headline": "17 of 18 idle warehouses fixed",
+          "detail": "Found the warehouses that were still billing with nothing running on them and retired them, about $17K/yr realized rather than merely annualized.",
+          "source": "KIXEYE_ACHIEVEMENTS_XYZ.md D1"
+        },
+        {
+          "headline": "31% of spend was unattributed, now it is measured",
+          "detail": "Quantified the 31% of Snowflake spend that carried no attribution (22,327 credits over 73M queries, about $33K/yr) with a usage-report tool, a table-access dictionary and per-ETL cost attribution.",
+          "source": "KIXEYE_ACHIEVEMENTS_XYZ.md D2"
+        },
+        {
+          "headline": "Accounting's monthly chargeback, automated",
+          "detail": "Each game's compute and storage now reconcile to the invoice within $1, reading the organization usage API with a PDF-statement fallback that stops on an unknown charge category instead of guessing.",
+          "source": "KIXEYE_ACHIEVEMENTS_XYZ.md D3"
+        },
+        {
+          "headline": "3,193 dormant tables identified",
+          "detail": "Combined query history, Tableau references and repository SQL references to find 3,193 dormant tables holding 3.36 TB, ready to archive.",
+          "source": "KIXEYE_ACHIEVEMENTS_XYZ.md D4"
+        }
+      ]
+    },
+    {
+      "id": "reliability",
+      "theme": "Reliability and Observability",
+      "summary": "A pipeline that fails loudly, alerts with context and proves it is fresh.",
+      "items": [
+        {
+          "headline": "Failure detection: days to minutes",
+          "detail": "Across about 200 scheduled Snowflake jobs, every failure now posts the job name, reason and error line to Slack through one reporting point in the orchestrator, so no module can swallow an error.",
+          "source": "KIXEYE_ACHIEVEMENTS_XYZ.md A1"
+        },
+        {
+          "headline": "Two silently stalled tables caught",
+          "detail": "Two email-preference tables had stopped loading on 2025-03-04, which meant opt-outs were missing from re-engagement data. Per-table watermarks and freshness limits derived from 120 days of gap history caught it, and the sends were held until the data caught up.",
+          "source": "KIXEYE_ACHIEVEMENTS_XYZ.md A2"
+        },
+        {
+          "headline": "Jobs that fire at real times",
+          "detail": "Fixed-interval-only scheduling became Pacific-time cron expressions with catch-up on missed runs, so the eleven jobs behind the cross-game health view fire at Pacific midnight and noon.",
+          "source": "KIXEYE_ACHIEVEMENTS_XYZ.md A3"
+        },
+        {
+          "headline": "Dashboard freshness, self-service",
+          "detail": "An hourly-refreshed page grades each of 76 Tableau workbooks Green, Red or Grey by its last successful ETL run, by following the views down to their base tables.",
+          "source": "KIXEYE_ACHIEVEMENTS_XYZ.md A4"
+        },
+        {
+          "headline": "Reporting that survives Slack",
+          "detail": "The shared Slack sender was hardened with capped-backoff retries that honour Retry-After, plus a preview mode, so a rate limit no longer loses a KPI report.",
+          "source": "KIXEYE_ACHIEVEMENTS_XYZ.md A5"
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "theme": "Security and Governance",
+      "summary": "Credentials out of the code, injection paths closed, and a read-only lane for AI.",
+      "items": [
+        {
+          "headline": "No secrets in the code, and a test that keeps it that way",
+          "detail": "Removed every hardcoded credential (Snowflake key, Slack and AWS tokens, Google service account) into environment variables, registered each one in a single table, flagged the exposed keys for rotation and added a regression test that fails the build if a secret returns.",
+          "source": "KIXEYE_ACHIEVEMENTS_XYZ.md B1"
+        },
+        {
+          "headline": "SQL injection closed across the framework",
+          "detail": "13 SQL-building helpers hardened and 4 further call sites fixed, with a regex-checked identifier helper and a string-escape helper, so no external value is interpolated into SQL.",
+          "source": "KIXEYE_ACHIEVEMENTS_XYZ.md B2"
+        },
+        {
+          "headline": "Vulnerable dependencies cleared",
+          "detail": "A known SQL-injection vulnerability in PyMySQL and two more vulnerable packages were cleared, every dependency manifest auditing clean with pip-audit, with the ETL moved to Python 3.12.",
+          "source": "KIXEYE_ACHIEVEMENTS_XYZ.md B3"
+        },
+        {
+          "headline": "Key-pair authentication for Snowflake",
+          "detail": "Logins moved from passwords to an encrypted private key held in an environment variable, with a shared key-to-DER helper used everywhere and per-account profiles.",
+          "source": "KIXEYE_ACHIEVEMENTS_XYZ.md B4"
+        },
+        {
+          "headline": "A read-only lane for AI agents",
+          "detail": "One script is the only path an AI agent can take: a single-statement text check, a query-plan check, and every attempt written to an audit log. The agent reads; a person runs anything that changes data.",
+          "source": "KIXEYE_ACHIEVEMENTS_XYZ.md B5"
+        }
+      ]
+    },
+    {
+      "id": "testing",
+      "theme": "Testing and Quality",
+      "summary": "A safety net that grew from nothing and turned written rules into checks.",
+      "items": [
+        {
+          "headline": "From no working tests to 4,138",
+          "detail": "The suite grew from none that worked at the start of 2026 to 4,138 tests across 177 files, with every external service mocked and a test written first for every bug fix and every new job.",
+          "source": "KIXEYE_ACHIEVEMENTS_XYZ.md C1"
+        },
+        {
+          "headline": "Conventions that cannot be forgotten",
+          "detail": "Written rules became pytest checks: a medallion table without the T_ prefix, a job registered with the wrong interval, or a leaked secret now fails the build.",
+          "source": "KIXEYE_ACHIEVEMENTS_XYZ.md C2"
+        },
+        {
+          "headline": "A review gate for AI-written code",
+          "detail": "New test failures, files touched outside the card's allowed list, commit count, a dirty tree, comment-only SQL edits and debug leftovers are all checked automatically before cheaper-AI output can be merged.",
+          "source": "KIXEYE_ACHIEVEMENTS_XYZ.md C3"
+        }
+      ]
+    },
+    {
+      "id": "architecture",
+      "theme": "Architecture and Scale",
+      "summary": "Medallion layers, nightlies twenty times faster, and billions of events made queryable.",
+      "items": [
+        {
+          "headline": "War Commander on a medallion",
+          "detail": "75 WC jobs classified in a job-by-job inventory, legacy Tableau tables replaced by views only after reconciling against the old ones, and objects built in dependency order.",
+          "source": "KIXEYE_ACHIEVEMENTS_XYZ.md E1"
+        },
+        {
+          "headline": "Nightlies 20x to 100x faster, identical output",
+          "detail": "The slowest WC nightly queries went from 47 min to 2 min, 27 min to 16 s and 17 min to 19 s, with every rewrite compared to the stored table before deploying, and a duplicate session-platform game-health copy retired for about 15 minutes a night saved.",
+          "source": "KIXEYE_ACHIEVEMENTS_XYZ.md E2"
+        },
+        {
+          "headline": "2.7 billion events, now a table",
+          "detail": "A view over about 2.7 billion raw events and 600M stats rows became a materialized table with a 7-day rolling refresh, and the work found a date bug that had put about 21% of player-days on the wrong day.",
+          "source": "KIXEYE_ACHIEVEMENTS_XYZ.md E3"
+        },
+        {
+          "headline": "Every player-day since 2011",
+          "detail": "602.9M rows and 35.0M players loaded with both revenue measures, the day a player became a customer and revival flags, through a resumable 30-day-window backfill and point-in-time lookups.",
+          "source": "KIXEYE_ACHIEVEMENTS_XYZ.md E4"
+        },
+        {
+          "headline": "One cross-game layer",
+          "detail": "About 20 roadmap decisions locked first, then views for daily KPIs, active users, revenue and activity per user, so two titles can finally be compared side by side.",
+          "source": "KIXEYE_ACHIEVEMENTS_XYZ.md E8"
+        }
+      ]
+    },
+    {
+      "id": "delivery",
+      "theme": "Delivery, Forecasting and Reporting",
+      "summary": "A new game shipped end to end, a forecast you can trust, and reporting executives read.",
+      "items": [
+        {
+          "headline": "A whole new game delivered",
+          "detail": "Trivia Star went from nothing to 37 pipeline jobs across bronze, silver and gold, and a 23.7x revenue overstatement was corrected with daily currency conversion for 171 currencies, the original amount kept alongside.",
+          "source": "KIXEYE_ACHIEVEMENTS_XYZ.md E9"
+        },
+        {
+          "headline": "A forecast you can trust",
+          "detail": "Day-level error fell from 58% to 37% and week-level error from 43% to 19.8% on an untouched 183-day test, monitored in production with an accuracy view and an alert.",
+          "source": "CV 2026-12, Kixeye role"
+        },
+        {
+          "headline": "A data-quality gate",
+          "detail": "Closed-day fingerprints, zero-copy clone comparison, schema and parity checks, so a regression fails the day it is introduced instead of weeks later.",
+          "source": "CV 2026-12, Kixeye role"
+        },
+        {
+          "headline": "Executive and analyst reporting",
+          "detail": "Cross-game KPI views, a self-updating executive Google Sheet, and a catalog of 76 Tableau workbooks with 746 worksheets and 868 calculated fields.",
+          "source": "KIXEYE_ACHIEVEMENTS_XYZ.md A4"
+        },
+        {
+          "headline": "Accounting's bill, reconciled",
+          "detail": "Monthly Snowflake cost allocation across games, reconciled to the invoice within $1, replacing a manual spreadsheet process.",
+          "source": "KIXEYE_ACHIEVEMENTS_XYZ.md D3"
+        }
+      ]
+    }
+  ],
+  "band": {
+    "title": "Working with AI agents",
+    "summary": "Cheaper AI writes the code. A review gate decides whether it lands, and it can only read the warehouse.",
+    "items": [
+      {
+        "headline": "A 6-phase pipeline with 59 task cards",
+        "detail": "Each card states the allowed files, the acceptance criteria and the evidence, so a cheaper model can implement a change without ever seeing a secret.",
+        "source": "CV 2026-12, Kixeye role"
+      },
+      {
+        "headline": "An automated review gate",
+        "detail": "New test failures against a known-failures list, files touched outside the card's allowed list, commit count, a dirty tree, comment-only SQL edits, debug leftovers and ticket evidence are all checked automatically.",
+        "source": "KIXEYE_ACHIEVEMENTS_XYZ.md C3"
+      },
+      {
+        "headline": "A read-only warehouse gateway",
+        "detail": "One script, a single-statement check, a query-plan check and an audit log on every attempt, so an agent can answer questions about the data without being able to damage it.",
+        "source": "KIXEYE_ACHIEVEMENTS_XYZ.md B5"
+      },
+      {
+        "headline": "Most of the platform, written by me",
+        "detail": "About 1,296 of 1,689 commits in the platform repository are mine, and about 1,114 of them since Aug 2025.",
+        "source": "KIXEYE_ACHIEVEMENTS_XYZ.md section 1"
+      }
+    ]
+  }
+}
