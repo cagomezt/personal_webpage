@@ -505,7 +505,23 @@ import impact from './impact.json'
 
 const EMAIL = /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i
 const PHONE = /\(?\d{3}\)?[ .-]?\d{3}[ .-]?\d{4}/
-const FORBIDDEN = [/\bAirflow\b/i, /\bdbt\b/i, /\b377\b/, /\$1M/, /\$400K/, /to the cent/i, /Closed a 31%/i]
+const FORBIDDEN = [
+  /\bAirflow\b/i,
+  /\bdbt\b/i,
+  /\b377\b/,
+  /\$1M/,
+  /\$400K/,
+  /to the cent/i,
+  /Closed a 31%/i,
+  /\bMongoDB\b/i,
+  /\bRedis\b/i,
+  /\bBigQuery\b/i,
+  /\bGitHub Actions\b/i,
+  /\bKubernetes\b/i,
+  /\bTerraform\b/i,
+  /C#/,
+  /\bTypeScript\b/i,
+]
 
 describe('impact.json', () => {
   it('carries no personal contact information', () => {
@@ -694,7 +710,7 @@ Create `src/data/impact.json`:
         },
         {
           "headline": "Nightlies 20x to 100x faster, identical output",
-          "detail": "The slowest WC nightly queries went from 47 min to 2 min, 27 min to 16 s and 17 min to 19 s, with every rewrite compared to the stored table before deploying, about 15 minutes a night saved.",
+          "detail": "The slowest WC nightly queries went from 47 min to 2 min, 27 min to 16 s and 17 min to 19 s, with every rewrite compared to the stored table before deploying, and a duplicate session-platform game-health copy retired for about 15 minutes a night saved.",
           "source": "KIXEYE_ACHIEVEMENTS_XYZ.md E2"
         },
         {
@@ -936,7 +952,7 @@ Expected: the file is removed. Nothing imports it: `grep -rn "cvGenerator" src/`
 - [ ] **Step 6: Lint and typecheck**
 
 Run: `npm run lint` then `npx tsc -b --force`
-Expected: both exit 0.
+Expected: the lint exits 0. The typecheck exits 1 with **9 errors, all of them in the legacy `src/App.tsx`**, which still reads the previous JSON shape; this task removed the 7 errors that lived in the deleted `src/utils/cvGenerator.ts`. Task 7 replaces `src/App.tsx` and restores the typecheck to green. This is a known, deliberate intermediate state.
 
 - [ ] **Step 7: Commit**
 
