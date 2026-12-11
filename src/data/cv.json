@@ -1,61 +1,88 @@
 {
   "personalInfo": {
     "name": "Carlos Gomez, MSc",
-    "title": "Senior Data Engineer | Analytics Engineering | Data Platform Lead",
+    "title": "Senior Data Engineer | Analytics Engineer | Data Platform Lead",
+    "location": "Victoria, BC, Canada",
+    "workAuthorization": "Authorized to work in Canada",
     "contact": {
       "linkedin": "https://www.linkedin.com/in/cagomezt/",
       "github": "https://github.com/cagomezt"
     },
-    "summary": "Senior data engineer with 14+ years building production analytics platforms at scale. Proven track record of owning end-to-end data infrastructure, from pipeline architecture to cost optimization, delivering measurable business impact: $89K/yr in cloud cost reductions, 50% faster incident detection, and zero-downtime migrations serving 200+ jobs across multiple live products."
+    "summary": "Senior data engineer with 14+ years building and running production data platforms on Snowflake, Python and SQL. Sole owner of a game-analytics platform serving three live titles: 570+ SQL queries and views, 224 Python modules and 4,138 automated tests. Cut Snowflake spend by more than half and failure detection from days to minutes, and built the forecasting and data-quality systems that keep it honest."
   },
   "skills": {
-    "programming": ["Python (expert)", "SQL / PLSQL", "Java / Java EE", "JavaScript", "TypeScript", "C#", "Shell / Bash"],
-    "frameworks": ["pytest", "DBT", "Jenkins (CI/CD)", "Flask / FastAPI", "REST / GraphQL"],
-    "dataStorage": ["Snowflake (advanced)", "PostgreSQL", "MongoDB", "Redis", "BigQuery"],
-    "cloudDevops": ["AWS (Glue, Athena, S3, Redshift, IAM)", "Docker", "Pulumi", "GitHub Actions", "Airflow"]
+    "languages": ["Python (expert)", "SQL / PLSQL", "Shell / Bash", "JavaScript", "Java / Java EE", "C / C++"],
+    "dataWarehousing": ["Snowflake (advanced; key-pair auth, RBAC, zero-copy clones, ASOF JOIN)", "PostgreSQL", "MySQL", "pandas", "NumPy"],
+    "machineLearning": ["LightGBM", "Prophet", "statsmodels", "TensorFlow", "AutoTS"],
+    "cloudDevops": ["AWS (S3, IAM, Secrets Manager)", "Jenkins (CI/CD)", "Docker", "Git", "SVN", "Perforce", "pytest", "Secrets management"],
+    "orchestration": ["Custom DAG job engine with cron scheduling and Slack alerting (production)"],
+    "bi": ["Tableau", "Looker / LookML", "Amplitude", "Power BI", "Kusto", "Mixpanel (familiar)", "AppsFlyer API", "Slack API", "Google Sheets API", "Confluence API"],
+    "practices": ["ETL / ELT", "Data modeling", "Medallion architecture", "Data quality", "Pipeline reliability and alerting", "Cloud cost optimization", "Data security and governance", "Forecasting", "Stakeholder reporting", "Technical leadership"]
   },
   "experience": [
     {
       "title": "Senior Data Engineer / Head of Data Department",
       "company": "Kixeye (Stillfront Group)",
       "period": "Aug 2025 – Present",
-      "description": "Sole owner of the Game Analytics ETL platform powering analytics for 3+ live games. Sets technical direction, ships all engineering work, and runs on-call for the entire data department.",
+      "location": "Victoria, BC, Canada",
+      "summary": "Sole member of the data department: set the technical direction, shipped the work and ran on-call for the Game Analytics platform serving Battle Pirates, War Commander and Trivia Star. 1,100+ commits in 16 months.",
       "achievements": [
-        "Reduced Snowflake compute spend ~50% ($77K/yr run-rate), as measured by daily credit consumption dropping from 284 to 143 credits/day, by decommissioning sunset-game pipelines and right-sizing warehouse configuration.",
-        "Cut active data-warehouse storage 57% ($12K/yr), as measured by storage dropping from 82.6 TB to 35.3 TB, by executing four targeted cleanup waves and tightening data-retention windows.",
-        "Eliminated silent ETL failures across a 200-job platform, as measured by time-to-detect incidents dropping from days to minutes, by routing every job failure to Slack with full error context.",
-        "Built an automated test suite from 0 to 377 passing tests, as measured by zero production regressions during a 119-module framework refactor, by mocking all external services and establishing a test-first bug-fix workflow.",
-        "Closed a 31%-of-spend cost-attribution blind spot ($33.5K/yr), as measured by query-tag coverage over 73M queries, by implementing automatic per-statement JSON query tagging in the Snowflake execution layer.",
-        "Decommissioned 3 retired games safely, as measured by ~310 ETL files and 47 scheduled jobs removed with zero production incidents, by building a reversible deactivate-then-delete process with full audit logs.",
-        "Automated Accounting's monthly Snowflake cost allocation, as measured by per-game costs reconciling to the invoice to the cent, by building a Python tool (API + PDF fallback) replacing a manual spreadsheet process.",
-        "Remediated 2 SQL-injection vulnerabilities in production, as measured by security findings SEC-02/SEC-03 closed with regression tests, by replacing string interpolation with parameterized queries."
+        "Cut Snowflake compute run-rate by 55% (236.9 to 106.3 credits/day) and active storage by 57% (82.7 to 35.4 TB) in 12 months, about $84K/yr annualized run-rate, by retiring three games with a reversible logged process, cleaning storage in four waves and tuning auto-suspend on 17 of 18 warehouses.",
+        "Retired the idle warehouses that were still billing with nothing running on them, about $17K/yr realized rather than merely annualized.",
+        "Cut time-to-detect for pipeline failures from days to minutes across about 200 scheduled jobs, by routing every failure (job, reason, error line) to Slack through a single reporting point in the orchestrator.",
+        "Built an automated test suite from none to 4,138 tests across 177 files, all external services mocked, enabling safe refactors of a 224-module ETL framework, and set the test-first bug-fix rule.",
+        "Removed all hardcoded credentials and closed SQL-injection paths (13 SQL-building helpers and 4 call sites hardened), with a regression test that fails the build if a secret is reintroduced.",
+        "Migrated War Commander to a bronze/silver/gold medallion and cut its slowest nightly jobs from 47 min, 27 min and 17 min to 2 min, 16 s and 19 s with identical output, about 15 minutes a night saved.",
+        "Delivered the full analytics pipeline for a new game, Trivia Star (37 jobs across bronze, silver and gold), and corrected a 23.7x revenue overstatement by adding daily currency conversion for 171 currencies with the original amount kept alongside.",
+        "Built a daily revenue forecast that lowered day-level error from 58% to 37% and week-level error from 43% to 19.8% on an untouched 183-day test, and monitored it in production.",
+        "Built a data-quality gate (closed-day fingerprints, zero-copy clone comparison, schema and parity checks) so a regression fails the day it is introduced.",
+        "Quantified the 31% of Snowflake spend that carried no attribution (22,327 credits over 73M queries, about $33K/yr) and automated Accounting's monthly cost allocation across games, reconciling to the invoice within $1.",
+        "Created the reporting layer for executives and analysts: cross-game KPI views, a self-updating executive Google Sheet, and a catalog of 76 Tableau workbooks (746 worksheets, 868 calculated fields)."
       ],
-      "tech": ["Python", "SQL", "Snowflake", "pandas", "pytest", "Jenkins", "Slack API", "Google Sheets API", "AWS", "Git", "Docker", "Tableau", "Pulumi", "Airflow", "DBT"]
+      "tech": ["Python", "SQL", "Snowflake", "pandas", "NumPy", "LightGBM", "Prophet", "pytest", "Jenkins", "Docker", "Tableau", "Slack API", "Google Sheets API", "AWS (S3, IAM, Secrets Manager)", "Git"]
+    },
+    {
+      "title": "Data Engineer",
+      "company": "Kixeye",
+      "period": "Aug 2023 – Aug 2025",
+      "location": "Victoria, BC, Canada",
+      "summary": "Data engineer for the Game Analytics ETL platform (Snowflake, Python, SQL, Jenkins) serving Battle Pirates, War Commander and Vega Conflict.",
+      "achievements": [
+        "Delivered Slack KPI reporting for three games (main KPIs, daily, monthly, yearly and four hourly event reports) by turning Slack reports into a normal ETL mode with a test flag and complete-period-only posting.",
+        "Delivered the AppsFlyer marketing data chain (about 17 SQL files) and restored retention data that had stopped, by splitting the user-dimension query, widening update windows for late-arriving data and fixing cost calculations.",
+        "Moved Looker logic into Snowflake views so BI queries are versioned in git and testable, and moved Battle Pirates event ETLs to 30-day MERGE loads with rerun-safe deletes.",
+        "Hardened access and recovery: moved the ETL's Snowflake login to key-pair authentication and saved 889 view definitions as versioned SQL with an extractor script, so a deleted view can be rebuilt.",
+        "Fixed revenue accuracy issues across offers, late-rectified revenue and invalid transactions in game health."
+      ],
+      "tech": ["Python", "SQL", "Snowflake", "Looker / LookML", "AppsFlyer API", "Slack API", "Jenkins", "Git"]
     },
     {
       "title": "Senior Analytics Manager",
       "company": "PopReach Corp.",
       "period": "Jun 2022 – Aug 2023",
-      "description": "Owned data architecture, governance, and analytics for marketing and live games.",
+      "location": "Vancouver, BC, Canada",
+      "summary": "Owned data architecture, governance and analytics for marketing and live games.",
       "achievements": [
-        "Boosted marketing productivity 40%, as measured by campaign analysis turnaround time, by building a Python + SQL + AWS data pipeline ingesting AppsFlyer API data into a governed warehouse.",
-        "Identified $20K+/month in wasted marketing spend, as measured by ROAS/ROI analysis of live campaigns, by building fault-tolerant data pipelines with quality assurance that flagged 3%+ missing monthly revenue.",
-        "Cut manual analytics tasks 34%, as measured by department hours saved, by instrumenting cron-job automation and unifying data extraction with downstream reporting.",
-        "Reduced game data discrepancies 20%, as measured by month-over-month reporting accuracy, by implementing proactive data quality checks and pipeline-level validation.",
-        "Improved stakeholder data-use efficiency 13%, as measured by time-to-insight for business teams, by integrating Slack with reporting to surface the right data in the right channel."
+        "Raised marketing team productivity by pulling AppsFlyer API data into the warehouse and exposing it through standardized dashboards.",
+        "Cut manual tasks by 34% by instrumenting cron-job automation and unifying data extraction with downstream reporting.",
+        "Reduced game data discrepancies by 20% through proactive data-quality checks and pipeline-level validation.",
+        "Improved stakeholder data-use efficiency by 13% by integrating Slack with reporting, surfacing the right slice of data in the right channel.",
+        "Designed and shipped statistical and ML revenue-forecast models (AutoTS, TensorFlow)."
       ],
-      "tech": ["AWS", "Python", "PostgreSQL", "Tableau", "Amplitude", "QuickSight", "AppsFlyer API", "Slack API", "TensorFlow"]
+      "tech": ["AWS", "Python", "PostgreSQL", "Tableau", "Amplitude", "QuickSight", "Kusto", "AppsFlyer API", "Slack API", "Google Sheets API", "pandas", "TensorFlow", "AutoTS"]
     },
     {
       "title": "Product Manager (Analytics & Live Ops)",
       "company": "Kixeye",
       "period": "Sep 2019 – Jun 2022",
-      "description": "Managed event design, mobile-game live operations, analytics, and process optimization.",
+      "location": "Victoria, BC, Canada",
+      "summary": "Managed event design, mobile-game live operations, analytics and process optimization for Battle Pirates and adjacent titles.",
       "achievements": [
-        "Improved event setup efficiency 73% and cut human errors 33%, as measured by weekly event configuration throughput, by building tooling and process enhancements for the live-ops team.",
-        "Boosted D1 retention 7% and playing time 10%, as measured by A/B test results, by designing and shipping controlled experiments across the player base.",
-        "Cut dashboard creation time 30%, as measured by analyst hours per report, by designing and shipping a data warehouse with semantic-layer models (LookML).",
-        "Improved forecast accuracy to ±5% error, as measured by actual vs. predicted revenue variance, by building a statistical model that informed unit design and yearly event seasons."
+        "Authored most of the original Battle Pirates ETL pipelines (SQL on Snowflake, scheduled with Jenkins), the foundation later migrated into the shared Game Analytics framework.",
+        "Improved event setup efficiency by 73% and reduced human errors by 33% through tooling and process enhancements.",
+        "Cut dashboard creation time by 30% by designing and shipping a Battle Pirates data warehouse, and improved analytics performance by 96% through end-to-end automation of the reporting stack.",
+        "Boosted D1 retention by 7% and playing time by 10% by designing and shipping A/B test experiments.",
+        "Built a statistical forecast model within ±5% error that informed unit design and yearly event seasons."
       ],
       "tech": ["Snowflake", "Looker / LookML", "MySQL", "Tableau", "SQL", "Jenkins", "Jira"]
     },
@@ -63,11 +90,10 @@
       "title": "Associate Product Analyst",
       "company": "Kixeye",
       "period": "May 2018 – Sep 2019",
-      "description": "Owned Battle Pirates analytics, in-game offer design, and pipeline modernization.",
+      "location": "Victoria, BC, Canada",
+      "summary": "Owned Battle Pirates analytics, in-game offer design and pipeline modernization.",
       "achievements": [
-        "Improved analytics performance 96%, as measured by report generation time, by automating the reporting stack with shell-script-triggered ETL jobs.",
-        "Generated $1M+ in revenue over subsequent months, as measured by cohort attribution, by designing a re-engagement campaign that returned 40% of lapsed users and increased recurring players 10%.",
-        "Increased revenue 20%, as measured by monthly in-game purchases, by identifying universally-used but un-upgraded items and surfacing them via targeted offers."
+        "Increased revenue by 20% by identifying universally-used but un-upgraded in-game items and re-engaging lapsed players around them."
       ],
       "tech": ["Snowflake", "Looker / LookML", "MySQL", "Tableau", "SQL", "Jenkins", "Python"]
     },
@@ -75,30 +101,20 @@
       "title": "Software Consultant",
       "company": "CGI",
       "period": "May 2016 – May 2018",
-      "description": "Developed a web platform for the BC Ministry of Education and led DevOps for continued deployment.",
+      "location": "Victoria, BC, Canada",
+      "summary": "Developed a web platform for the BC Ministry of Education and led DevOps for continued deployment.",
       "achievements": [
-        "Cut new-developer setup time from 1 week to 1 hour, as measured by time-to-first-commit, by automating local environment setup and data obfuscation with SQL + Shell scripting.",
-        "Saved $70K/year, as measured by licensing and maintenance costs, by refactoring the platform front end with Bootstrap + JavaScript + jQuery.",
-        "Shipped a CI/CD pipeline for the BC Ministry of Education, as measured by deployment frequency and reliability, by building automation with Jenkins + Selenium + Docker."
+        "Cut new-developer setup time from 1 week to 1 hour by automating local environment setup and data extraction and obfuscation with SQL and Shell.",
+        "Saved $70K/year by refactoring the platform front end with Bootstrap, JavaScript and jQuery.",
+        "Shipped a DevOps pipeline (Jenkins, Selenium, Docker, JBoss) for the BC Ministry of Education platform."
       ],
       "tech": ["Java EE", "JBoss", "Oracle", "MySQL", "Jenkins", "Docker", "JavaScript", "Bootstrap", "Selenium"]
     }
   ],
   "education": [
-    {
-      "degree": "Master of Computer Science",
-      "institution": "University of Victoria",
-      "year": "2015"
-    },
-    {
-      "degree": "Master of Computer Systems Engineering",
-      "institution": "Universidad del Valle del Cauca",
-      "year": "2013"
-    },
-    {
-      "degree": "Bachelor's in Computer Systems Engineering",
-      "institution": "Universidad Icesi",
-      "year": "2005"
-    }
-  ]
+    { "degree": "Master of Computer Science", "institution": "University of Victoria", "year": "2015" },
+    { "degree": "Master of Computer Systems Engineering", "institution": "Universidad del Valle del Cauca", "year": "2013" },
+    { "degree": "Bachelor's in Computer Systems Engineering", "institution": "Universidad Icesi", "year": "2005" }
+  ],
+  "languages": ["Spanish (Native)", "English (Fluent)"]
 }
