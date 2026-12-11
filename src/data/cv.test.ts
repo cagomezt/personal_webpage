@@ -3,12 +3,38 @@ import cv from './cv.json'
 
 const EMAIL = /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i
 const PHONE = /\(?\d{3}\)?[ .-]?\d{3}[ .-]?\d{4}/
-const FORBIDDEN = [/\bAirflow\b/i, /\bdbt\b/i, /\b377\b/, /\$1M/, /\$400K/, /to the cent/i, /Closed a 31%/i]
+
+// A guard array is exempt from the banned-string rule: a test has to be able
+// to name what it forbids. Every pattern below must not match cv.json.
+// "C#" is matched literally so it cannot hit the legitimate "C / C++" skill.
+// "TypeScript" is banned only as a personal skill claim; cv.json lives in
+// src/data/, so the whole document is checked here, while the footer's stack
+// statement ("Built with React, TypeScript and Vite") lives in a component.
+const FORBIDDEN = [
+  /\bAirflow\b/i,
+  /\bdbt\b/i,
+  /\b377\b/,
+  /\$1M/,
+  /\$400K/,
+  /to the cent/i,
+  /Closed a 31%/i,
+  /\bMongoDB\b/i,
+  /\bRedis\b/i,
+  /\bBigQuery\b/i,
+  /\bGitHub Actions\b/i,
+  /\bKubernetes\b/i,
+  /\bTerraform\b/i,
+  /C#/,
+  /typescript/i,
+]
+
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec']
+const LINKEDIN = 'https://www.linkedin.com/in/cagomezt/'
+const GITHUB = 'https://github.com/cagomezt'
 
 function monthIndex(label: string): number {
   const [name, year] = label.trim().split(/\s+/)
-  return MONTHS.indexOf(name.slice(0, 3).toLowerCase()) * 12 + Number(year)
+  return Number(year) * 12 + MONTHS.indexOf(name.slice(0, 3).toLowerCase())
 }
 
 function parsePeriod(period: string) {
@@ -35,10 +61,17 @@ describe('cv.json', () => {
   })
 
   it('links only to LinkedIn and GitHub', () => {
-    const urls = JSON.stringify(cv.personalInfo.contact).match(/https?:\/\/[^"\\]+/g) ?? []
+    const urls = allText().match(/https?:\/\/[^"\\]+/g) ?? []
     expect(urls).toHaveLength(2)
-    expect(urls.some((u) => u.includes('linkedin.com/in/cagomezt'))).toBe(true)
-    expect(urls.some((u) => u.includes('github.com/cagomezt'))).toBe(true)
+    expect(urls).toContain(LINKEDIN)
+    expect(urls).toContain(GITHUB)
+  })
+
+  it('states the location and the work authorization', () => {
+    expect(cv.personalInfo).toHaveProperty('location')
+    expect(cv.personalInfo).toHaveProperty('workAuthorization')
+    expect(cv.personalInfo.location).toBe('Victoria, BC, Canada')
+    expect(cv.personalInfo.workAuthorization).toBe('Authorized to work in Canada')
   })
 
   it('lists six roles', () => {
@@ -55,6 +88,13 @@ describe('cv.json', () => {
 
   it('gives every role a period, a location, a summary, achievements and tech', () => {
     for (const role of cv.experience) {
+      expect(role).toHaveProperty('title')
+      expect(role).toHaveProperty('company')
+      expect(role).toHaveProperty('period')
+      expect(role).toHaveProperty('location')
+      expect(role).toHaveProperty('summary')
+      expect(role).toHaveProperty('achievements')
+      expect(role).toHaveProperty('tech')
       expect(role.title.length).toBeGreaterThan(0)
       expect(role.company.length).toBeGreaterThan(0)
       expect(role.period.length).toBeGreaterThan(0)
@@ -68,8 +108,8 @@ describe('cv.json', () => {
   it('keeps the 2023 to 2025 Kixeye role that closes the timeline', () => {
     const dataEngineer = cv.experience.find((role) => role.title === 'Data Engineer')
     expect(dataEngineer).toBeDefined()
-    expect(dataEngineer?.company).toBe('Kixeye')
-    expect(dataEngineer?.period).toBe('Aug 2023 – Aug 2025')
+    expect(dataEngineer).toHaveProperty('company', 'Kixeye')
+    expect(dataEngineer).toHaveProperty('period', 'Aug 2023 – Aug 2025')
   })
 
   it('states the verified headline numbers', () => {
@@ -85,6 +125,21 @@ describe('cv.json', () => {
   })
 
   it('keeps the orchestration claim about the custom scheduler only', () => {
+    expect(cv.skills).toHaveProperty('orchestration')
     expect(cv.skills.orchestration.join(' ')).toMatch(/custom DAG job engine/i)
+  })
+
+  it('carries the education entries and the languages', () => {
+    expect(cv.education).toHaveLength(3)
+    expect(cv.education[0]).toHaveProperty('degree', 'Master of Computer Science')
+    expect(cv.education[0]).toHaveProperty('institution', 'University of Victoria')
+    expect(cv.education[0]).toHaveProperty('year', '2015')
+    expect(cv.education[1]).toHaveProperty('degree', 'Master of Computer Systems Engineering')
+    expect(cv.education[1]).toHaveProperty('institution', 'Universidad del Valle del Cauca')
+    expect(cv.education[1]).toHaveProperty('year', '2013')
+    expect(cv.education[2]).toHaveProperty('degree', "Bachelor's in Computer Systems Engineering")
+    expect(cv.education[2]).toHaveProperty('institution', 'Universidad Icesi')
+    expect(cv.education[2]).toHaveProperty('year', '2005')
+    expect(cv.languages).toEqual(['Spanish (Native)', 'English (Fluent)'])
   })
 })

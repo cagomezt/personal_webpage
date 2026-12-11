@@ -32,7 +32,7 @@
         "Cut time-to-detect for pipeline failures from days to minutes across about 200 scheduled jobs, by routing every failure (job, reason, error line) to Slack through a single reporting point in the orchestrator.",
         "Built an automated test suite from none to 4,138 tests across 177 files, all external services mocked, enabling safe refactors of a 224-module ETL framework, and set the test-first bug-fix rule.",
         "Removed all hardcoded credentials and closed SQL-injection paths (13 SQL-building helpers and 4 call sites hardened), with a regression test that fails the build if a secret is reintroduced.",
-        "Migrated War Commander to a bronze/silver/gold medallion and cut its slowest nightly jobs from 47 min, 27 min and 17 min to 2 min, 16 s and 19 s with identical output, about 15 minutes a night saved.",
+        "Migrated War Commander to a bronze/silver/gold medallion and cut its slowest nightly jobs from 47 min, 27 min and 17 min to 2 min, 16 s and 19 s with identical output, and retired a duplicate session-platform game-health copy, saving about 15 minutes a night.",
         "Delivered the full analytics pipeline for a new game, Trivia Star (37 jobs across bronze, silver and gold), and corrected a 23.7x revenue overstatement by adding daily currency conversion for 171 currencies with the original amount kept alongside.",
         "Built a daily revenue forecast that lowered day-level error from 58% to 37% and week-level error from 43% to 19.8% on an untouched 183-day test, and monitored it in production.",
         "Built a data-quality gate (closed-day fingerprints, zero-copy clone comparison, schema and parity checks) so a regression fails the day it is introduced.",
