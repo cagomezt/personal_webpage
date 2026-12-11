@@ -52,6 +52,7 @@ These apply to every task. Do not deviate without changing the spec first.
 | `src/components/ProofStat.tsx` | One proof tile |
 | `src/components/PillarGrid.tsx` | The three "what I build" cards |
 | `src/components/CareerStrip.tsx` | The six-role timeline |
+| `src/components/HashScroll.tsx` | Scrolls to the element named by the URL fragment |
 | `src/components/ThemeCard.tsx` | One impact theme card |
 | `src/components/DownloadButtons.tsx` | PDF, DOCX and plain-text actions |
 | `src/pages/HomePage.tsx` | Hero, pillars, career strip |
@@ -2053,6 +2054,8 @@ export default function Hero() {
 ```
 
 - [ ] **Step 3: Write the pillars**
+
+> The pillar links carry a fragment, `/impact#cost` and so on. React Router's declarative router has no scroll restoration, and a client side navigation suppresses the browser's own fragment scroll, so the app mounts `src/components/HashScroll.tsx` inside the router to scroll the target card into view by hand. Without it the link drops the visitor at the top of the Impact page.
 
 Create `src/components/PillarGrid.tsx`:
 ```tsx
