@@ -3068,10 +3068,11 @@ git commit -m "Add social preview metadata and drop the unused UI dependencies"
 - Modify: `deploy.ps1`
 - Modify: `README.md`
 - Modify: `AGENTS.md`
+- Modify: `.gitignore`
 
 **Interfaces:**
 - Consumes: nothing
-- Produces: a `deploy.ps1` that stages every artifact the build produced.
+- Produces: a `deploy.ps1` that stages every artifact the build produced, and a `.gitignore` that no longer hides `src/lib/`.
 
 - [ ] **Step 1: Fix the staging list in deploy.ps1**
 
@@ -3292,15 +3293,31 @@ npm run deploy   # BROKEN on Windows - use deploy.ps1 instead
 - Use `.\deploy.ps1` instead for deployment from Windows
 ````
 
-- [ ] **Step 5: Lint and test**
+- [ ] **Step 5: Stop the Python template from hiding `src/lib/`**
+
+`.gitignore` line 21 carries a `lib/` rule from a Python template. Git matches it at any depth, so it silently ignores `src/lib/`, the directory this project's source lives in. `src/lib/assets.ts` and `src/lib/assets.test.ts` are already tracked, so they are unaffected today, but any new file added there would vanish from `git status`.
+
+Add a negation to `.gitignore`, directly after the `lib/` line:
+
+```
+!src/lib/
+```
+
+Verify:
+```bash
+git check-ignore -v src/lib/anything-new.ts
+```
+Expected: no output, the path is no longer ignored.
+
+- [ ] **Step 6: Lint and test**
 
 Run: `npm run lint` then `npm test`
 Expected: both exit 0.
 
-- [ ] **Step 6: Commit**
+- [ ] **Step 7: Commit**
 
 ```bash
-git add deploy.ps1 README.md AGENTS.md
+git add deploy.ps1 README.md AGENTS.md .gitignore
 git commit -m "Fix the deploy pipeline and refresh the docs"
 ```
 
