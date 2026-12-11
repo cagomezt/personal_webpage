@@ -602,3 +602,124 @@ ul {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- Resume ---------- */
+
+.resume-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: flex-start;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 1.75rem;
+  margin-bottom: 2.5rem;
+}
+
+.resume-name {
+  font-size: 2.1rem;
+  margin-bottom: 0.25rem;
+}
+
+.resume-role {
+  color: var(--accent-strong);
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.resume-meta {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin: 0;
+}
+
+.resume-downloads {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.resume-block {
+  margin-bottom: 3rem;
+}
+
+.resume-summary {
+  max-width: 50rem;
+}
+
+.skill-groups {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem 2rem;
+}
+
+.skill-group h3 {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent-strong);
+  margin-bottom: 0.3rem;
+}
+
+.skill-group p {
+  font-size: 0.92rem;
+  color: var(--body);
+  margin: 0;
+}
+
+.role-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.role {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.role-title {
+  font-size: 1.2rem;
+  margin-bottom: 0.2rem;
+}
+
+.role-meta {
+  color: var(--accent-strong);
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 0.75rem;
+}
+
+.role-summary {
+  color: var(--muted);
+  max-width: 50rem;
+}
+
+.role-achievements li {
+  margin-bottom: 0.55rem;
+  max-width: 50rem;
+}
+
+.role-tech {
+  font-size: 0.85rem;
+  color: var(--muted);
+  border-top: 1px dashed var(--line);
+  padding-top: 0.75rem;
+  margin-bottom: 0;
+}
+
+.education-list li {
+  margin-bottom: 0.4rem;
+}
+
+.language-list li {
+  margin-bottom: 0.4rem;
+}
+
+@media (max-width: 768px) {
+  .skill-groups {
+    grid-template-columns: 1fr;
+  }
+}
