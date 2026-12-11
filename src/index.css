@@ -723,3 +723,117 @@ ul {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- Impact ---------- */
+
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 3rem;
+  list-style: none;
+  padding: 0;
+}
+
+.theme-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  scroll-margin-top: 5rem;
+}
+
+.theme-name {
+  font-size: 1.15rem;
+  margin-bottom: 0.3rem;
+}
+
+.theme-summary {
+  color: var(--muted);
+  font-size: 0.93rem;
+  margin-bottom: 1.1rem;
+}
+
+.theme-items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.theme-items li,
+.band-items li {
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.theme-headline {
+  display: block;
+  font-weight: 700;
+  color: var(--ink);
+  font-size: 0.98rem;
+  margin-bottom: 0.2rem;
+}
+
+.theme-detail {
+  display: block;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.theme-source {
+  display: block;
+  color: var(--muted);
+  font-size: 0.78rem;
+  margin-top: 0.3rem;
+}
+
+.band {
+  background: linear-gradient(120deg, #0b1220 0%, #16203a 50%, #0f3b52 100%);
+  color: rgba(255, 255, 255, 0.82);
+  border-radius: var(--radius);
+  padding: 2.5rem 2rem;
+}
+
+.band-title {
+  color: #ffffff;
+  font-size: 1.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.band-summary {
+  color: rgba(255, 255, 255, 0.75);
+  max-width: 46rem;
+  margin-bottom: 1.5rem;
+}
+
+.band-items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 2rem;
+}
+
+.band-items li {
+  border-top-color: rgba(255, 255, 255, 0.14);
+}
+
+.band .theme-headline {
+  color: #ffffff;
+}
+
+.band .theme-detail {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.band .theme-source {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+@media (max-width: 900px) {
+  .theme-grid,
+  .band-items {
+    grid-template-columns: 1fr;
+  }
+}
