@@ -51,7 +51,7 @@ export default function ResumePage() {
 
       <section className="resume-block">
         <h2 className="section-title">Professional experience</h2>
-        <ul className="role-list">
+        <ul className="role-list" role="list">
           {cv.experience.map((role) => (
             <li key={`${role.company}-${role.period}`}>
               <article className="role">

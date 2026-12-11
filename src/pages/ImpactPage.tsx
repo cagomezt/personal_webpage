@@ -9,7 +9,7 @@ export default function ImpactPage() {
         Six themes, every number measured and traceable to the repository it came from.
       </p>
 
-      <ul className="theme-grid">
+      <ul className="theme-grid" role="list">
         {impact.themes.map((theme) => (
           <li key={theme.id}>
             <ThemeCard
@@ -25,7 +25,7 @@ export default function ImpactPage() {
       <section className="band">
         <h2 className="band-title">{impact.band.title}</h2>
         <p className="band-summary">{impact.band.summary}</p>
-        <ul className="band-items">
+        <ul className="band-items" role="list">
           {impact.band.items.map((item) => (
             <li key={item.headline}>
               <span className="theme-headline">{item.headline}</span>

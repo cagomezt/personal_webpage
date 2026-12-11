@@ -16,7 +16,7 @@ export default function ThemeCard({ id, theme, summary, items }: ThemeCardProps)
     <article className="theme-card" id={id}>
       <h2 className="theme-name">{theme}</h2>
       <p className="theme-summary">{summary}</p>
-      <ul className="theme-items">
+      <ul className="theme-items" role="list">
         {items.map((item) => (
           <li key={item.headline}>
             <span className="theme-headline">{item.headline}</span>
