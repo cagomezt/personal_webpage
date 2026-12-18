@@ -414,7 +414,7 @@ Replace `src/data/cv.json` with:
   },
   "experience": [
     {
-      "title": "Senior Data Engineer / Head of Data Department",
+      "title": "Senior Data Engineer",
       "company": "Kixeye (Stillfront Group)",
       "period": "Aug 2025 – Present",
       "location": "Victoria, BC, Canada",

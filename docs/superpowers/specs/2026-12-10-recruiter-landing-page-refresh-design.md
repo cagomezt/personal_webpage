@@ -189,7 +189,7 @@ Six roles, left to right, each with title, company and period:
 
 | Role | Company | Period |
 |---|---|---|
-| Senior Data Engineer / Head of Data Department | Kixeye (Stillfront Group) | Aug 2025 – Present |
+| Senior Data Engineer | Kixeye (Stillfront Group) | Aug 2025 – Present |
 | Data Engineer | Kixeye | Aug 2023 – Aug 2025 |
 | Senior Analytics Manager | PopReach Corp. | Jun 2022 – Aug 2023 |
 | Product Manager (Analytics & Live Ops) | Kixeye | Sep 2019 – Jun 2022 |
@@ -390,8 +390,10 @@ AGENTS.md. `.\deploy.ps1` is run at the end to publish to `gh-pages`.
    date differs.
 3. **The 96% analytics-performance and 30% dashboard-time bullets sit under Product Manager only.**
    The Associate Product Analyst role keeps the 20% revenue bullet.
-4. **The role title stays "Senior Data Engineer / Head of Data Department"** for the current
-   Kixeye role, as in the canonical CV, rather than "Senior Data Engineer" alone.
+4. **The role title is "Senior Data Engineer" alone** for the current Kixeye role. The
+   canonical 2026-12 CV says exactly that, the CV review notes say "Head of Data" only describes the
+   role rather than the title, the LinkedIn pack says not to write "Head of Data" in the title,
+   and the downloadable PDF already reads "Senior Data Engineer".
 5. **The downloadable CV carries no email or phone.** AGENTS.md allows only the LinkedIn and
    GitHub links, and the published branch is git history, so anything committed there is public and
    permanent. A recruiter can still reach him through LinkedIn. If he wants the email and phone in
